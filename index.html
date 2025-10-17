@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusTech maburuThabeng - Student Laptop Services</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --primary-light: #333333;
+            --secondary: #231f1f22;
+            --accent: #ffffff;
+            --accent-dark: #e6e6e6;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --error: #f44336;
+            --background: #0a0a0a00;
+            --surface: #1a1a1a;
+            --text: #ffffff;
+            --text-light: #b3b3b3;
+            --user-message: #2196F3;
+            --admin-message: #9a0c0c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--background);
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Circles */
+        .background-circles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(191, 88, 3, 0.664) 0%, rgba(8, 12, 217, 0.498) 70%);
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            70% {
+                opacity: 1.3;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Celebration Animations */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10000;
+            display: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f00;
+            animation: confetti-fall 5s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header & Navigation */
+        .header {
+            background: var(--surface);
+            box-shadow: 0 2px 10px rgba(52, 37, 37, 0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-dark);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-danger {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Main Content */
+        .main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section with Background */
+        .hero {
+            background: linear-gradient(rgba(189, 124, 11, 0.515), rgba(7, 102, 255, 0.46)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.349);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text);
+        }
+
+        /* Services Grid with Rotating Background */
+        .services-section {
+            background: linear-gradient(rgba(209, 162, 7, 0.682), rgba(52, 17, 127, 0.701)), 
+                        url('https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card {
+            background: rgba(26, 26, 26, 0);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(74, 5, 5, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--secondary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(13, 29, 206, 0.22);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        /* Laptop Catalog */
+        .laptop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .laptop-card {
+            background: var(--surface);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(108, 4, 4, 0.3);
+            border: 1px solid var(--secondary);
+            transition: transform 0.3s;
+        }
+
+        .laptop-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .laptop-image {
+            width: 100%;
+            height: 200px;
+            background: #33333355;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .laptop-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .laptop-info {
+            padding: 1.5rem;
+        }
+
+        .laptop-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 0.5rem 0;
+        }
+
+        .laptop-level {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .level-basic {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .level-standard {
+            background: #2196F3;
+            color: white;
+        }
+
+        .level-premium {
+            background: #9C27B0;
+            color: white;
+        }
+
+        .level-professional {
+            background: #FF9800;
+            color: black;
+        }
+
+        /* Forms */
+        .form-container {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(94, 6, 6, 0.731);
+            max-width: 500px;
+            margin: 0 auto;
+            border: 1px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .login-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(136, 0, 0, 0.402) 70%);
+            animation: login-float 8s infinite linear;
+        }
+
+        @keyframes login-float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-500px) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--secondary);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background: var(--primary);
+            color: var(--text);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Repair Status with Background */
+        .tracking-section {
+            background: linear-gradient(rgba(225, 135, 9, 0.309), rgba(16, 24, 170, 0.8)), 
+                        url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .status-tracker {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .status-tracker::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--secondary);
+            z-index: 1;
+        }
+
+        .status-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .status-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--text-light);
+            transition: all 0.5s;
+        }
+
+        .status-step.active .status-dot {
+            background: var(--accent);
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        .status-step.completed .status-dot {
+            background: var(--success);
+            color: white;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Tables */
+        .table-container {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px rgba(169, 128, 7, 0.337);
+            border: 1px solid var(--secondary);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: var(--text);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--secondary);
+        }
+
+        th {
+            background: var(--primary-light);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: var(--primary-light);
+        }
+
+        /* Admin Section */
+        .admin-section {
+            padding: 2rem;
+            background: var(--surface);
+            border-radius: 1rem;
+            margin-top: 2rem;
+            border: 1px solid var(--secondary);
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Communication Styles */
+        .message-user {
+            background: var(--user-message);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            margin-bottom: 0.5rem;
+            max-width: 80%;
+            align-self: flex-start;
+        }
+
+        .message-admin {
+            background: var(--admin-message);
+            color: var(--text);
+            padding: 0.75rem;
+            border-radius: 1rem;
+            margin-bottom: 0.5rem;
+            max-width: 80%;
+            align-self: flex-end;
+            border: 1px solid var(--secondary);
+        }
+
+        .messages-container {
+            display: flex;
+            flex-direction: column;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: var(--primary);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .message-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .message-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--secondary);
+            border-radius: 0.5rem;
+            background: var(--primary);
+            color: var(--text);
+        }
+
+        /* Security Animation */
+        .security-check {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .security-animation {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            border-radius: 50%;
+            background: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.5s;
+        }
+
+        .security-animation.error {
+            background: var(--error);
+            animation: shake 0.5s, fire 2s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+
+        @keyframes fire {
+            0% { box-shadow: 0 0 5px var(--error); }
+            50% { box-shadow: 0 0 20px var(--error), 0 0 30px var(--error); }
+            100% { box-shadow: 0 0 5px var(--error); }
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.136);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--secondary);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0 2rem;
+            border-top: 1px solid var(--secondary);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--secondary);
+            color: var(--text-light);
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 { margin-top: 2rem; }
+        .mb-2 { margin-bottom: 2rem; }
+
+        /* Notification Badge */
+        .notification-badge {
+            background: var(--error);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .notification-container {
+            position: relative;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .status-tracker {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .status-tracker::before {
+                display: none;
+            }
+
+            .admin-controls {
+                flex-direction: column;
+            }
+
+            .laptop-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Circles -->
+    <div class="background-circles" id="backgroundCircles"></div>
+
+    <!-- Celebration Animation -->
+    <div class="celebration" id="celebration"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">CampusTech</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#laptops">Laptops</a></li>
+                <li><a href="#tracking">Track Repair</a></li>
+                <li class="notification-container">
+                    <a href="#" onclick="showCommunicationsModal()">Communications</a>
+                    <div class="notification-badge hidden" id="notificationBadge">!</div>
+                </li>
+                <li><a href="#" onclick="showTablesModal()">Tables</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+                <button class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Keep Students Productive & Connected</h1>
+                <p>Affordable, fast, and on-campus laptop services for students in Lesotho</p>
+                <button class="btn btn-primary" onclick="showServiceBooking()">Book a Service</button>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section services-section">
+            <div class="container">
+                <h2 class="section-title">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🛡️</div>
+                        <h3>Antivirus Installation</h3>
+                        <p>Protect your laptop from viruses and malware with professional antivirus solutions.</p>
+                        <button class="btn btn-primary mt-2" onclick="bookService('Antivirus Installation')">Book Now</button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🪟</div>
+                        <h3>Windows Activation</h3>
+                        <p>Get genuine Windows activation and updates for optimal performance.</p>
+                        <button class="btn btn-primary mt-2" onclick="bookService('Windows Activation')">Book Now</button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🔧</div>
+                        <h3>Hardware Repairs</h3>
+                        <p>Screen, keyboard, battery replacements and other hardware fixes.</p>
+                        <button class="btn btn-primary mt-2" onclick="bookService('Hardware Repair')">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Laptop Sales Section -->
+        <section id="laptops" class="section">
+            <div class="container">
+                <h2 class="section-title">Affordable Laptops</h2>
+                <div class="laptop-grid" id="laptopGrid">
+                    <!-- Laptops will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Repair Tracking Section -->
+        <section id="tracking" class="section tracking-section">
+            <div class="container">
+                <h2 class="section-title">Track Your Repair</h2>
+                <div class="form-container">
+                    <div class="form-group">
+                        <label class="form-label">Repair Ticket ID</label>
+                        <input type="text" class="form-input" id="ticketId" placeholder="Enter your ticket ID">
+                    </div>
+                    <button class="btn btn-primary" onclick="trackRepair()">Track Repair</button>
+                    <button class="btn btn-outline mt-2" onclick="resetTracking()" id="backButton" style="display: none;">Back</button>
+                    
+                    <div id="repairStatus" class="hidden mt-2">
+                        <h3>Repair Status</h3>
+                        <div class="status-tracker">
+                            <div class="status-step completed">
+                                <div class="status-dot">1</div>
+                                <span>Received</span>
+                            </div>
+                            <div class="status-step completed">
+                                <div class="status-dot">2</div>
+                                <span>Diagnosis</span>
+                            </div>
+                            <div class="status-step active">
+                                <div class="status-dot">3</div>
+                                <span>Repair</span>
+                            </div>
+                            <div class="status-step">
+                                <div class="status-dot">4</div>
+                                <span>Testing</span>
+                            </div>
+                            <div class="status-step">
+                                <div class="status-dot">5</div>
+                                <span>Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CampusTech</h3>
+                    <p>Making technology accessible for every student in Lesotho.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#laptops">Laptops</a>
+                    <a href="#tracking">Track Repair</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>Limkokwing University</p>
+                    <p>Email: info@campustech.ls</p>
+                    <p>Phone: +266 1234 5678</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Maburu Tech Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login</h2>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <div class="login-circles" id="loginCircles"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">User Type</label>
+                    <select class="form-select" id="loginUserType" required>
+                        <option value="">Select user type</option>
+                        <option value="student">Student</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Register</h2>
+                <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <div class="login-circles" id="registerCircles"></div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">User Type</label>
+                    <select class="form-select" id="registerUserType" required>
+                        <option value="">Select user type</option>
+                        <option value="student">Student</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" id="registerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book Service</h2>
+                <button class="close-btn" onclick="closeModal('bookingModal')">&times;</button>
+            </div>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="bookingName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" id="bookingPhone" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Service Type</label>
+                    <select class="form-select" id="serviceType" required>
+                        <option value="">Select a service</option>
+                        <option value="Antivirus Installation">Antivirus Installation</option>
+                        <option value="Windows Activation">Windows Activation</option>
+                        <option value="Software Troubleshooting">Software Troubleshooting</option>
+                        <option value="Hardware Repair">Hardware Repair</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Laptop Details</label>
+                    <input type="text" class="form-input" id="laptopModel" placeholder="e.g., HP Pavilion 15" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Problem Description</label>
+                    <textarea class="form-textarea" id="problemDescription" placeholder="Describe the issue..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Preferred Date</label>
+                    <input type="date" class="form-input" id="preferredDate" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Communications Modal -->
+    <div id="communicationsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Communications</h2>
+                <button class="close-btn" onclick="closeModal('communicationsModal')">&times;</button>
+            </div>
+            <div id="communicationsLogin" class="form-container">
+                <h3 class="text-center">Enter Student Credentials</h3>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="commsEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="commsPassword" required>
+                </div>
+                <button class="btn btn-primary" onclick="loginToCommunications()">Enter Communications</button>
+            </div>
+            <div id="communicationsInterface" class="hidden">
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Messages will be loaded here -->
+                </div>
+                <div class="message-input">
+                    <input type="text" id="messageInput" placeholder="Type your message...">
+                    <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+            <div id="adminCommunications" class="hidden">
+                <div class="admin-controls">
+                    <button class="btn btn-primary" onclick="showUserMessages('all')">All Messages</button>
+                    <!-- User buttons will be dynamically added here -->
+                </div>
+                <div class="messages-container" id="adminMessagesContainer">
+                    <!-- Admin messages will be loaded here -->
+                </div>
+                <div class="message-input">
+                    <input type="text" id="adminMessageInput" placeholder="Type your message...">
+                    <button class="btn btn-primary" onclick="sendAdminMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tables Modal -->
+    <div id="tablesModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Tables</h2>
+                <button class="close-btn" onclick="closeModal('tablesModal')">&times;</button>
+            </div>
+            <div id="securityCheck" class="security-check">
+                <h3>ARE YOU LEBURU?</h3>
+                <button class="btn btn-primary" onclick="confirmLeburu()">Yes</button>
+                <button class="btn btn-outline" onclick="closeModal('tablesModal')">No</button>
+            </div>
+            <div id="codeEntry" class="hidden">
+                <div class="form-group">
+                    <label class="form-label">Enter Maburu Code</label>
+                    <input type="password" class="form-input" id="maburuCode" placeholder="Enter code">
+                </div>
+                <button class="btn btn-primary" onclick="verifyCode()">Verify</button>
+            </div>
+            <div id="securityAnimation" class="hidden">
+                <div class="security-animation" id="animationElement">!</div>
+                <h3 id="securityMessage"></h3>
+            </div>
+            <div id="adminTables" class="hidden">
+                <div class="admin-controls">
+                    <button class="btn btn-primary" onclick="showTable('users')">View Users</button>
+                    <button class="btn btn-primary" onclick="showTable('bookings')">View Bookings</button>
+                    <button class="btn btn-primary" onclick="showTable('communications')">View Communications</button>
+                    <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+                </div>
+                
+                <div id="usersTable" class="table-container hidden">
+                    <h3>Registered Users</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>User Type</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="bookingsTable" class="table-container hidden">
+                    <h3>Service Bookings</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Service</th>
+                                <th>Laptop Model</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <!-- Bookings will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="communicationsTable" class="table-container hidden">
+                    <h3>Communications</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Message</th>
+                                <th>Time</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody id="communicationsTableBody">
+                            <!-- Communications will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let users = JSON.parse(localStorage.getItem('campustech_users')) || [];
+        let bookings = JSON.parse(localStorage.getItem('campustech_bookings')) || [];
+        let communications = JSON.parse(localStorage.getItem('campustech_communications')) || [];
+        let currentUser = null;
+        let selectedUserForAdmin = null;
+        const MABURU_CODE = "TLTMLB123456";
+
+        // Initialize background circles
+        function initBackgroundCircles() {
+            const container = document.getElementById('backgroundCircles');
+            for (let i = 0; i < 20; i++) {
+                const circle = document.createElement('div');
+                circle.className = 'circle';
+                circle.style.width = `${Math.random() * 100 + 50}px`;
+                circle.style.height = circle.style.width;
+                circle.style.left = `${Math.random() * 100}%`;
+                circle.style.animationDelay = `${Math.random() * 15}s`;
+                container.appendChild(circle);
+            }
+        }
+
+        // Initialize login circles
+        function initLoginCircles(containerId) {
+            const container = document.getElementById(containerId);
+            for (let i = 0; i < 10; i++) {
+                const circle = document.createElement('div');
+                circle.className = 'login-circle';
+                circle.style.width = `${Math.random() * 50 + 20}px`;
+                circle.style.height = circle.style.width;
+                circle.style.left = `${Math.random() * 100}%`;
+                circle.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(circle);
+            }
+        }
+
+        // Celebration animation
+        function showCelebration() {
+            const celebration = document.getElementById('celebration');
+            celebration.style.display = 'block';
+            
+            // Create confetti
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.animationDelay = `${Math.random() * 5}s`;
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                celebration.appendChild(confetti);
+            }
+            
+            // Hide after animation
+            setTimeout(() => {
+                celebration.style.display = 'none';
+                celebration.innerHTML = '';
+            }, 5000);
+        }
+
+        // Load laptop data
+        function loadLaptops() {
+            const laptopGrid = document.getElementById('laptopGrid');
+            const laptops = [
+                { name: "HP EliteBook 840 G3", price: "M 2,499", level: "level-standard", image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Dell Latitude E5470", price: "M 2,799", level: "level-standard", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Lenovo ThinkPad T480", price: "M 3,499", level: "level-premium", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Apple MacBook Air M1", price: "M 8,999", level: "level-professional", image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Acer Aspire 5", price: "M 2,199", level: "level-basic", image: "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "ASUS VivoBook 15", price: "M 2,599", level: "level-standard", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "HP Pavilion 15", price: "M 3,199", level: "level-premium", image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Dell Inspiron 15", price: "M 2,899", level: "level-standard", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Lenovo IdeaPad 3", price: "M 2,399", level: "level-basic", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Microsoft Surface Laptop 4", price: "M 7,499", level: "level-professional", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "HP ProBook 450 G7", price: "M 3,799", level: "level-premium", image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Dell XPS 13", price: "M 6,999", level: "level-professional", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Lenovo Yoga 9i", price: "M 5,499", level: "level-premium", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Acer Swift 3", price: "M 3,299", level: "level-standard", image: "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "ASUS ZenBook 14", price: "M 4,199", level: "level-premium", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "HP Spectre x360", price: "M 6,499", level: "level-professional", image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Dell Alienware m15", price: "M 9,999", level: "level-professional", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Lenovo Legion 5", price: "M 5,999", level: "level-premium", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Apple MacBook Pro 16", price: "M 12,999", level: "level-professional", image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Microsoft Surface Pro 7", price: "M 5,999", level: "level-premium", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "HP Chromebook 14", price: "M 1,799", level: "level-basic", image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Dell Chromebook 11", price: "M 1,599", level: "level-basic", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Lenovo Chromebook Flex 5", price: "M 2,299", level: "level-standard", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Acer Chromebook Spin 713", price: "M 3,499", level: "level-premium", image: "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "ASUS Chromebook Flip C436", price: "M 4,199", level: "level-premium", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "HP Envy x360", price: "M 4,999", level: "level-premium", image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Dell Precision 5750", price: "M 11,999", level: "level-professional", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Lenovo ThinkPad X1 Carbon", price: "M 7,999", level: "level-professional", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Apple iMac 24", price: "M 10,999", level: "level-professional", image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" },
+                { name: "Microsoft Surface Laptop Studio", price: "M 8,999", level: "level-professional", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" }
+            ];
+
+            laptopGrid.innerHTML = '';
+            laptops.forEach(laptop => {
+                const card = document.createElement('div');
+                card.className = 'laptop-card';
+                card.innerHTML = `
+                    <div class="laptop-image">
+                        <img src="${laptop.image}" alt="${laptop.name}">
+                    </div>
+                    <div class="laptop-info">
+                        <span class="laptop-level ${laptop.level}">${laptop.level.replace('level-', '').toUpperCase()}</span>
+                        <h3>${laptop.name}</h3>
+                        <div class="laptop-price">${laptop.price}</div>
+                        <p class="text-light">3-month payment plan available</p>
+                        <button class="btn btn-primary" onclick="showLaptopInterest('${laptop.name}')">Express Interest</button>
+                    </div>
+                `;
+                laptopGrid.appendChild(card);
+            });
+        }
+
+        // Modal Management
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Auth Modals
+        function showLoginModal() {
+            showModal('loginModal');
+            initLoginCircles('loginCircles');
+        }
+
+        function showRegisterModal() {
+            showModal('registerModal');
+            initLoginCircles('registerCircles');
+        }
+
+        // Service Booking
+        function showServiceBooking() {
+            if (users.length === 0) {
+                alert('Please register first before booking a service.');
+                showRegisterModal();
+                return;
+            }
+            showModal('bookingModal');
+        }
+
+        function bookService(serviceType) {
+            if (users.length === 0) {
+                alert('Please register first before booking a service.');
+                showRegisterModal();
+                return;
+            }
+            showModal('bookingModal');
+            document.getElementById('serviceType').value = serviceType;
+        }
+
+        // Form Handling
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const userType = document.getElementById('loginUserType').value;
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(u => u.email === email && u.password === password && u.userType === userType);
+            
+            if (user) {
+                currentUser = user;
+                alert(`Welcome back, ${user.name}!`);
+                closeModal('loginModal');
+                this.reset();
+                
+                // Show admin communications if admin
+                if (user.userType === 'admin') {
+                    document.getElementById('notificationBadge').classList.remove('hidden');
+                }
+            } else {
+                alert('Invalid credentials. Please try again.');
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const userType = document.getElementById('registerUserType').value;
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                alert('User with this email already exists.');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                userType,
+                name,
+                email,
+                phone,
+                password
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('campustech_users', JSON.stringify(users));
+            
+            alert('Registration successful! You can now login.');
+            closeModal('registerModal');
+            this.reset();
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('bookingName').value;
+            const phone = document.getElementById('bookingPhone').value;
+            const serviceType = document.getElementById('serviceType').value;
+            const laptopModel = document.getElementById('laptopModel').value;
+            const problemDescription = document.getElementById('problemDescription').value;
+            const preferredDate = document.getElementById('preferredDate').value;
+            
+            const newBooking = {
+                id: Date.now(),
+                name,
+                phone,
+                serviceType,
+                laptopModel,
+                problemDescription,
+                preferredDate,
+                status: 'Pending',
+                ticketId: 'CT' + Math.random().toString(36).substr(2, 9).toUpperCase()
+            };
+            
+            bookings.push(newBooking);
+            localStorage.setItem('campustech_bookings', JSON.stringify(bookings));
+            
+            alert(`Booking submitted successfully! Your ticket ID is: ${newBooking.ticketId}`);
+            closeModal('bookingModal');
+            this.reset();
+        });
+
+        // Laptop Interest
+        function showLaptopInterest(laptopModel) {
+            showCelebration();
+            setTimeout(() => {
+                alert(`🎉 CONGRATULATIONS! 🎉\n\nThank you for your interest in the ${laptopModel}!\n\nPlease visit our campus location to discuss payment plans and availability.\n\nWe look forward to serving you!`);
+            }, 1000);
+        }
+
+        // Repair Tracking
+        function trackRepair() {
+            const ticketId = document.getElementById('ticketId').value;
+            if (ticketId) {
+                document.getElementById('repairStatus').classList.remove('hidden');
+                document.getElementById('backButton').style.display = 'block';
+            } else {
+                alert('Please enter a ticket ID');
+            }
+        }
+
+        function resetTracking() {
+            document.getElementById('repairStatus').classList.add('hidden');
+            document.getElementById('backButton').style.display = 'none';
+            document.getElementById('ticketId').value = '';
+        }
+
+        // Communications
+        function showCommunicationsModal() {
+            showModal('communicationsModal');
+            if (currentUser && currentUser.userType === 'admin') {
+                showAdminCommunications();
+            } else {
+                document.getElementById('communicationsLogin').classList.remove('hidden');
+                document.getElementById('communicationsInterface').classList.add('hidden');
+                document.getElementById('adminCommunications').classList.add('hidden');
+            }
+        }
+
+        function loginToCommunications() {
+            const email = document.getElementById('commsEmail').value;
+            const password = document.getElementById('commsPassword').value;
+            
+            const user = users.find(u => u.email === email && u.password === password && u.userType === 'student');
+            
+            if (user) {
+                currentUser = user;
+                document.getElementById('communicationsLogin').classList.add('hidden');
+                document.getElementById('communicationsInterface').classList.remove('hidden');
+                loadUserMessages();
+            } else {
+                alert('Invalid student credentials. Please try again.');
+            }
+        }
+
+        function loadUserMessages() {
+            const container = document.getElementById('messagesContainer');
+            container.innerHTML = '';
+            
+            const userMessages = communications.filter(c => c.userId === currentUser.id);
+            
+            if (userMessages.length === 0) {
+                container.innerHTML = '<p class="text-center">No messages yet. Start a conversation!</p>';
+                return;
+            }
+            
+            userMessages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = msg.type === 'user' ? 'message-user' : 'message-admin';
+                messageDiv.textContent = msg.message;
+                container.appendChild(messageDiv);
+            });
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            const newMessage = {
+                id: Date.now(),
+                userId: currentUser.id,
+                userName: currentUser.name,
+                message,
+                type: 'user',
+                timestamp: new Date().toLocaleString()
+            };
+            
+            communications.push(newMessage);
+            localStorage.setItem('campustech_communications', JSON.stringify(communications));
+            
+            input.value = '';
+            loadUserMessages();
+            
+            // Show notification for admin
+            document.getElementById('notificationBadge').classList.remove('hidden');
+        }
+
+        function showAdminCommunications() {
+            document.getElementById('communicationsLogin').classList.add('hidden');
+            document.getElementById('communicationsInterface').classList.add('hidden');
+            document.getElementById('adminCommunications').classList.remove('hidden');
+            
+            // Create user buttons
+            const adminControls = document.querySelector('#adminCommunications .admin-controls');
+            // Clear existing buttons except the first one
+            while (adminControls.children.length > 1) {
+                adminControls.removeChild(adminControls.lastChild);
+            }
+            
+            const studentUsers = users.filter(u => u.userType === 'student');
+            studentUsers.forEach(user => {
+                const button = document.createElement('button');
+                button.className = 'btn btn-outline';
+                button.textContent = user.name;
+                button.onclick = () => showUserMessages(user.id);
+                adminControls.appendChild(button);
+            });
+            
+            loadAdminMessages('all');
+        }
+
+        function showUserMessages(userId) {
+            selectedUserForAdmin = userId;
+            loadAdminMessages(userId);
+        }
+
+        function loadAdminMessages(userId) {
+            const container = document.getElementById('adminMessagesContainer');
+            container.innerHTML = '';
+            
+            let messages;
+            if (userId === 'all') {
+                messages = communications;
+            } else {
+                messages = communications.filter(c => c.userId === userId);
+            }
+            
+            if (messages.length === 0) {
+                container.innerHTML = '<p class="text-center">No messages yet.</p>';
+                return;
+            }
+            
+            messages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = msg.type === 'user' ? 'message-user' : 'message-admin';
+                messageDiv.innerHTML = `
+                    <strong>${msg.userName}:</strong> ${msg.message}
+                    <div style="font-size: 0.8rem; opacity: 0.7;">${msg.timestamp}</div>
+                `;
+                container.appendChild(messageDiv);
+            });
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendAdminMessage() {
+            if (!selectedUserForAdmin || selectedUserForAdmin === 'all') {
+                alert('Please select a user to message.');
+                return;
+            }
+            
+            const input = document.getElementById('adminMessageInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            const user = users.find(u => u.id === selectedUserForAdmin);
+            
+            const newMessage = {
+                id: Date.now(),
+                userId: selectedUserForAdmin,
+                userName: 'Admin',
+                message,
+                type: 'admin',
+                timestamp: new Date().toLocaleString()
+            };
+            
+            communications.push(newMessage);
+            localStorage.setItem('campustech_communications', JSON.stringify(communications));
+            
+            input.value = '';
+            loadAdminMessages(selectedUserForAdmin);
+        }
+
+        // Tables Security
+        function showTablesModal() {
+            showModal('tablesModal');
+            document.getElementById('securityCheck').classList.remove('hidden');
+            document.getElementById('codeEntry').classList.add('hidden');
+            document.getElementById('securityAnimation').classList.add('hidden');
+            document.getElementById('adminTables').classList.add('hidden');
+        }
+
+        function confirmLeburu() {
+            document.getElementById('securityCheck').classList.add('hidden');
+            document.getElementById('codeEntry').classList.remove('hidden');
+        }
+
+        function verifyCode() {
+            const enteredCode = document.getElementById('maburuCode').value;
+            const animationElement = document.getElementById('animationElement');
+            const securityMessage = document.getElementById('securityMessage');
+            
+            document.getElementById('codeEntry').classList.add('hidden');
+            document.getElementById('securityAnimation').classList.remove('hidden');
+            
+            if (enteredCode === MABURU_CODE) {
+                animationElement.classList.remove('error');
+                animationElement.textContent = '✓';
+                securityMessage.textContent = 'ACCESS GRANTED. WELCOME LEBURU!';
+                securityMessage.style.color = 'var(--success)';
+                
+                setTimeout(() => {
+                    document.getElementById('securityAnimation').classList.add('hidden');
+                    document.getElementById('adminTables').classList.remove('hidden');
+                    loadTablesData();
+                }, 2000);
+            } else {
+                animationElement.classList.add('error');
+                animationElement.textContent = '✗';
+                securityMessage.textContent = 'YOU ARE NOT LEBURU!';
+                securityMessage.style.color = 'var(--error)';
+                
+                setTimeout(() => {
+                    closeModal('tablesModal');
+                }, 3000);
+            }
+        }
+
+        // Admin Tables
+        function loadTablesData() {
+            // Load users table
+            const usersTableBody = document.getElementById('usersTableBody');
+            usersTableBody.innerHTML = '';
+            
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone}</td>
+                    <td>${user.userType}</td>
+                `;
+                usersTableBody.appendChild(row);
+            });
+            
+            // Load bookings table
+            const bookingsTableBody = document.getElementById('bookingsTableBody');
+            bookingsTableBody.innerHTML = '';
+            
+            bookings.forEach(booking => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${booking.name}</td>
+                    <td>${booking.phone}</td>
+                    <td>${booking.serviceType}</td>
+                    <td>${booking.laptopModel}</td>
+                    <td>${booking.preferredDate}</td>
+                `;
+                bookingsTableBody.appendChild(row);
+            });
+            
+            // Load communications table
+            const communicationsTableBody = document.getElementById('communicationsTableBody');
+            communicationsTableBody.innerHTML = '';
+            
+            communications.forEach(comm => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${comm.userName}</td>
+                    <td>${comm.message}</td>
+                    <td>${comm.timestamp}</td>
+                    <td>${comm.type}</td>
+                `;
+                communicationsTableBody.appendChild(row);
+            });
+        }
+
+        function showTable(tableType) {
+            document.getElementById('usersTable').classList.add('hidden');
+            document.getElementById('bookingsTable').classList.add('hidden');
+            document.getElementById('communicationsTable').classList.add('hidden');
+            
+            if (tableType === 'users') {
+                document.getElementById('usersTable').classList.remove('hidden');
+            } else if (tableType === 'bookings') {
+                document.getElementById('bookingsTable').classList.remove('hidden');
+            } else if (tableType === 'communications') {
+                document.getElementById('communicationsTable').classList.remove('hidden');
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
+                users = [];
+                bookings = [];
+                communications = [];
+                localStorage.removeItem('campustech_users');
+                localStorage.removeItem('campustech_bookings');
+                localStorage.removeItem('campustech_communications');
+                loadTablesData();
+                alert('All data has been cleared.');
+            }
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            initBackgroundCircles();
+            loadLaptops();
+            
+            // Initialize with some sample data if empty
+            if (users.length === 0) {
+                users = [
+                    {
+                        id: 1,
+                        userType: 'admin',
+                        name: 'Leburu Admin',
+                        email: 'admin@campustech.ls',
+                        phone: '+266 1234 5678',
+                        password: 'admin123'
+                    },
+                    {
+                        id: 2,
+                        userType: 'student',
+                        name: 'lavo sesiu',
+                        email: 'l@gmail.coms',
+                        phone: '+266 8765 4321',
+                        password: 'lt123'
+                    }
+                ];
+                localStorage.setItem('campustech_users', JSON.stringify(users));
+            }
+            
+            if (communications.length === 0) {
+                communications = [
+                    {
+                        id: 1,
+                        userId: 2,
+                        userName: 'LETELE',
+                        message: 'Hello, I need help with my laptop screen.',
+                        type: 'user',
+                        timestamp: new Date().toLocaleString()
+                    },
+                    {
+                        id: 2,
+                        userId: 2,
+                        userName: 'Admin',
+                        message: 'Sure, we can help with that. When can you bring it in?',
+                        type: 'admin',
+                        timestamp: new Date().toLocaleString()
+                    }
+                ];
+                localStorage.setItem('campustech_communications', JSON.stringify(communications));
+            }
+        });
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.add('hidden');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
